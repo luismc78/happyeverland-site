@@ -327,7 +327,7 @@ footer a{color:#fff}
         <li data-es="3 · Servicios">3 · Services</li>
       </ol>
 
-      <form id="form" novalidate>
+      <form id="form" novalidate><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <fieldset class="cur" data-step="1">
           <div class="grid2">
             <div class="f"><label for="fn" data-es="Nombre">First name</label><input id="fn" type="text" autocomplete="given-name" required></div>
@@ -436,8 +436,8 @@ footer a{color:#fff}
       </form>
 
       <div class="done-box" id="done" aria-live="polite">
-        <h3 data-es="¡Gracias!">Thank you!</h3>
-        <p class="sub" data-es="Las reservas en línea estarán listas muy pronto. Por ahora, escríbenos por WhatsApp o mensaje de texto al <a href=&quot;tel:+15619903019&quot;>(561) 990-3019</a> con los datos de tu evento y María Cristina te responderá.">Online booking is almost ready. For now, please send your event details by WhatsApp or text to <a href="tel:+15619903019">(561) 990-3019</a> and María Cristina will get back to you.</p>
+        <h3 data-es="¡Gracias! Recibimos tu solicitud">Thank you! We got your request</h3>
+        <p class="sub" data-es="María Cristina te enviará tu estimado muy pronto.">María Cristina will send your estimate very soon.</p>
         
         <button type="button" class="btn btn-ghost" id="again" data-es="Llenar otra vez">Start over</button>
       </div>
@@ -731,6 +731,7 @@ footer a{color:#fff}
   // demo data
   var D={fn:"Laura",ln:"Pérez",via:"WhatsApp",date:"Sat, Dec 13, 2026",type:"Birthday party",kids:22,hours:2,ev:"3:00 PM – 7:00 PM",svc:"4:00 PM – 6:00 PM",addr:"Coral Gables, FL 33134",extras:["Glitter Tattoo"],fp:true,who:"kids"};
   function v(id){return $(id).value.trim()}
+  function heSend(){var q=function(n){var r=document.querySelector("input[name="+n+"]:checked");return r?r.value:""};var d={fn:v("fn"),ln:v("ln"),em:v("em"),ph:v("ph"),via:q("via"),type:$("type").value,date:v("date"),t1:fmt(mins(v("t1"))),t2:fmt(mins(v("t2"))),kids:v("kids"),hrs:q("hrs")==="rec"?"Recomendar":q("hrs"),hrsRec:String(recHours(+v("kids"))||""),svc:D.svc,addr:v("addr"),io:q("io"),kid:$("kidF").hidden?"":q("kid"),age:$("ageF").hidden?"":v("age"),theme:v("theme"),services:[].map.call(chips.querySelectorAll("input:checked"),function(c){return c.value}),park:v("park"),alt:v("alt"),heard:$("heard").value,notes:v("notes"),sms:$("sms").checked?"Sí":"No",lang:lang,website:$("website").value};return fetch("https://script.google.com/macros/s/AKfycbyszEhAeTjvl8BwqsoCR2J_JcCBnPtnyBvsN-4yO4rFCea0E5scNj91zBddNf2Hsmtq/exec",{method:"POST",body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"error")})}
   function finish(){
     var k=+v("kids"),h=chosenHours();
     var a=mins(v("t1")),b=mins(v("t2")),s=mins(v("s1"));if(s===null)s=a;
@@ -740,7 +741,7 @@ footer a{color:#fff}
       fp:!!chips.querySelector("input[value='Face Painting']:checked"),
       who:/Wedding|Corporate|Art/.test($("type").value)?"guests":"kids",
       extras:[].map.call(chips.querySelectorAll("input:checked"),function(c){return c.value}).filter(function(x){return x!=="Face Painting"})};
-    $("form").hidden=true;$("steps").hidden=true;$("done").classList.add("on");
+    next.disabled=true;next.textContent=es()?"Enviando…":"Sending…";err.textContent="";heSend().then(function(){$("form").hidden=true;$("steps").hidden=true;$("done").classList.add("on");next.disabled=false;showStep()},function(){next.disabled=false;showStep();err.innerHTML=es()?"No se pudo enviar. Intenta otra vez o escríbenos por WhatsApp al <a href=\"https://wa.me/15619903019\">(561) 990-3019</a>.":"We couldn't send it. Please try again or message us on WhatsApp at <a href=\"https://wa.me/15619903019\">(561) 990-3019</a>."});
     resetDemo();
   }
   function money(n){return "$"+n.toLocaleString("en-US")}
